@@ -10,31 +10,80 @@ class WorldMap {
         this.bloodStains = [];
         this.rocks = [];
         
-        // Generate pre-rendered ground texture (noise)
+        // Generate High-Fidelity Procedural Ground Texture
         this.offCanvas = document.createElement('canvas');
-        this.offCanvas.width = 512;
-        this.offCanvas.height = 512;
+        const res = 1024; // High resolution 
+        this.offCanvas.width = res;
+        this.offCanvas.height = res;
         const offCtx = this.offCanvas.getContext('2d');
         
-        // Base dirt/asphalt
-        offCtx.fillStyle = '#292b25';
-        offCtx.fillRect(0, 0, 512, 512);
+        // 1. BASE: Cracked Asphalt
+        offCtx.fillStyle = '#2c2e30'; // Dark asphalt base
+        offCtx.fillRect(0, 0, res, res);
         
-        // Draw static noise for realistic texture
-        for(let i=0; i<8000; i++) {
+        // Photorealistic noise/grain
+        for(let i=0; i<30000; i++) {
             const val = Math.random() > 0.5 ? 255 : 0;
-            const alpha = Math.random() * 0.04 + 0.01;
+            const alpha = Math.random() * 0.03 + 0.01;
             offCtx.fillStyle = `rgba(${val}, ${val}, ${val}, ${alpha})`;
-            const size = Math.random() * 3 + 1;
-            offCtx.fillRect(Math.random() * 512, Math.random() * 512, size, size);
+            const size = Math.random() * 2 + 1;
+            offCtx.fillRect(Math.random() * res, Math.random() * res, size, size);
         }
-        
-        // Add some random darker dirt spots
-        for(let i=0; i<200; i++) {
-            offCtx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+
+        // 2. CRACKS: Random jagged lines across the tile
+        offCtx.strokeStyle = '#111';
+        offCtx.lineJoin = 'round';
+        offCtx.lineCap = 'round';
+        for (let i = 0; i < 40; i++) {
             offCtx.beginPath();
-            offCtx.arc(Math.random()*512, Math.random()*512, 3 + Math.random()*20, 0, Math.PI*2);
+            let cx = Math.random() * res;
+            let cy = Math.random() * res;
+            offCtx.moveTo(cx, cy);
+            offCtx.lineWidth = Math.random() * 3 + 1;
+            const segments = 10 + Math.random() * 20;
+            
+            for(let j = 0; j < segments; j++) {
+                cx += (Math.random() - 0.5) * 40;
+                cy += (Math.random() - 0.5) * 40;
+                offCtx.lineTo(cx, cy);
+                
+                // 3. OVERGROWN WEEDS COMING THROUGH CRACKS
+                if (Math.random() < 0.3) {
+                    offCtx.save();
+                    offCtx.fillStyle = `rgb(${20+Math.random()*20}, ${60+Math.random()*40}, ${20+Math.random()*20})`;
+                    offCtx.beginPath();
+                    offCtx.arc(cx, cy, 2 + Math.random()*4, 0, Math.PI*2);
+                    offCtx.fill();
+                    // Sharp weed leaves
+                    for (let w = 0; w < 3; w++) {
+                        offCtx.fillRect(cx + (Math.random()-0.5)*10, cy + (Math.random()-0.5)*10, 2, 6);
+                    }
+                    offCtx.restore();
+                }
+            }
+            offCtx.stroke();
+        }
+
+        // 4. DRIED BLOOD STAINS
+        for (let i = 0; i < 60; i++) {
+            offCtx.fillStyle = `rgba(${50 + Math.random()*40}, 5, 5, ${0.4 + Math.random()*0.4})`;
+            let bx = Math.random() * res;
+            let by = Math.random() * res;
+            offCtx.beginPath();
+            offCtx.ellipse(bx, by, 10 + Math.random()*30, 5 + Math.random()*15, Math.random()*Math.PI, 0, Math.PI*2);
             offCtx.fill();
+            // Splatters around stain
+            for(let s = 0; s < 5; s++) {
+                offCtx.beginPath();
+                offCtx.arc(bx + (Math.random()-0.5)*40, by + (Math.random()-0.5)*40, Math.random()*4, 0, Math.PI*2);
+                offCtx.fill();
+            }
+        }
+
+        // 5. SCATTERED DEBRIS
+        for (let i = 0; i < 500; i++) {
+            offCtx.fillStyle = (Math.random() > 0.5) ? '#444' : '#665f4f'; // concrete or dirt
+            offCtx.fillRect(Math.random() * res, Math.random() * res, 2 + Math.random()*4, 2 + Math.random()*6);
         }
 
         // Try to load external ground image (users can drop ground.jpg in assets)
@@ -98,10 +147,10 @@ class WorldMap {
         // Apply ground pattern (tiled)
         // We use context translation to make the pattern offset based on camera, so it perfectly sticks to world coords!
         ctx.save();
-        ctx.translate(-camera.x % 512, -camera.y % 512);
+        ctx.translate(-camera.x % 1024, -camera.y % 1024); // Sync tile size 1024
         ctx.fillStyle = this.groundPattern;
         // Fill a much larger area to cover screen safely
-        ctx.fillRect(-512, -512, camera.canvas.width + 1024, camera.canvas.height + 1024);
+        ctx.fillRect(-1024, -1024, camera.canvas.width + 2048, camera.canvas.height + 2048);
         ctx.restore();
 
         // Draw boundaries

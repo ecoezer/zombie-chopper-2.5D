@@ -123,10 +123,19 @@ function update(dt) {
 
             bullets.push(new Bullet(bx, by, Math.cos(angle) * bulletSpeed, Math.sin(angle) * bulletSpeed));
             
+            // Bullet casing / flame particle
             let particle = new Particle(bx, by, '#ffaa00');
-            particle.z = player.z; // bullet height matches chopper dynamically
+            particle.z = player.z; 
             particle.lifeTime = 0.1;
             particles.push(particle);
+
+            // Muzzle Flash (Global Composite Operation Lighter)
+            let flash = new Particle(bx, by, '#ffffff');
+            flash.z = player.z;
+            flash.lifeTime = 0.05;
+            flash.isFlash = true;
+            flash.vx = player.vx; flash.vy = player.vy; // stick to chopper
+            particles.push(flash);
         }
     }
 
