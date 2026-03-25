@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <radialGradient id="zombieSkin" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7a9e52" />
+      <stop offset="100%" stop-color="#49662b" />
+    </radialGradient>
+    <radialGradient id="zombieCloth" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#555" />
+      <stop offset="100%" stop-color="#333" />
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Left Arm -->
+    <rect x="5" y="-15" width="16" height="8" rx="3" fill="url(#zombieCloth)"/>
+    <rect x="18" y="-14" width="7" height="6" rx="2" fill="url(#zombieSkin)"/>
+    
+    <!-- Right Arm -->
+    <rect x="5" y="7" width="16" height="8" rx="3" fill="url(#zombieCloth)"/>
+    <rect x="18" y="8" width="7" height="6" rx="2" fill="url(#zombieSkin)"/>
+    
+    <!-- Torso -->
+    <rect x="-12" y="-13" width="18" height="26" rx="6" fill="url(#zombieCloth)"/>
+    
+    <!-- Back details/Stains -->
+    <circle cx="-5" cy="5" r="4" fill="#222"/>
+    <circle cx="-2" cy="-6" r="5" fill="#222"/>
+    
+    <!-- Head -->
+    <circle cx="-2" cy="0" r="11" fill="url(#zombieSkin)" stroke="#2b4017" stroke-width="1"/>
+    
+    <!-- Gore Details -->
+    <path d="M0,-8 Q5,-4 8,0 Q5,4 0,8 Z" fill="#8B0000" opacity="0.6"/>
+  </g>
+</svg>

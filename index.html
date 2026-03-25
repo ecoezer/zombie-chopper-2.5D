@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleared Hot: Zombie Mission</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <div id="main-menu" class="screen active">
+                <h1>CLEARED HOT</h1>
+                <h2>ZOMBIE MISSION</h2>
+                <button id="start-btn">START MISSION</button>
+            </div>
+            
+            <div id="hud" class="screen">
+                <div class="hud-top">
+                    <div class="health-bar-container">
+                        <div id="health-bar"></div>
+                    </div>
+                    <div class="score-container">
+                        Zombies Cleared: <span id="score">0</span> / 50
+                    </div>
+                </div>
+            </div>
+            
+            <div id="game-over" class="screen">
+                <h1 id="end-title">MISSION FAILED</h1>
+                <p id="end-desc">The helicopter was destroyed.</p>
+                <div class="stats">
+                    Score: <span id="final-score">0</span>
+                </div>
+                <button id="restart-btn">RETRY MISSION</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/input.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
